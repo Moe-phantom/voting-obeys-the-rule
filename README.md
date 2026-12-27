@@ -59,4 +59,4 @@ To sample new answers, run `notebook/voting_right_vs_wrong_rule.ipynb` on Kaggle
 
 ## Data and credits
 
-The two features per window were computed from the [Case Western Reserve University Bearing Data Center](https://engineering.case.edu/bearingdatacenter) recordings, whose own terms apply. Claude (Anthropic) wrote the notebook and analysis code and drafted the paper. Mohamed Alwathiq Ali ran the experiment.
+The two features per window were computed from the [Case Western Reserve University Bearing Data Center](https://engineering.case.edu/bearingdatacenter) recordings, whose own terms apply. 
