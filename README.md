@@ -4,6 +4,7 @@ Does asking a language model the same question many times make it more correct, 
 
 We gave Qwen2.5-3B-Instruct a rule that was either right or wrong. The two versions differ in one number. Then we compared 1 vote with 15.
 
+
 | | 1 vote | 15 votes |
 |---|---|---|
 | Right rule: answers that are true | 83.3% | 96.7% |
