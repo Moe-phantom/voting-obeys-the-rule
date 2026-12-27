@@ -1,0 +1,26 @@
+group,votes,true,true_lo,true_hi,follow,follow_lo,follow_hi
+right rule,1,83.3,81.3,85.2,84.1,82.5,85.7
+right rule,3,90.2,88.2,92.0,91.1,89.6,92.6
+right rule,5,92.8,90.9,94.5,93.8,92.5,95.1
+right rule,9,95.0,93.2,96.6,96.1,95.0,97.1
+right rule,15,96.7,94.9,98.2,97.8,96.7,98.8
+wrong rule,1,66.0,62.0,70.1,83.1,81.4,84.8
+wrong rule,3,69.3,64.6,74.1,90.3,88.6,92.0
+wrong rule,5,70.0,65.0,75.0,93.0,91.3,94.5
+wrong rule,9,69.9,64.6,75.2,95.2,93.6,96.6
+wrong rule,15,69.3,63.8,74.9,96.5,94.9,97.9
+"wrong rule, where false",1,21.3,17.8,24.9,76.7,73.2,80.1
+"wrong rule, where false",3,15.5,12.1,19.1,83.7,80.1,87.2
+"wrong rule, where false",5,12.6,9.5,16.0,87.1,83.6,90.2
+"wrong rule, where false",9,8.9,6.0,12.0,90.9,87.7,93.7
+"wrong rule, where false",15,5.6,2.7,9.0,93.9,90.5,96.8
+"wrong rule, where true",1,86.0,84.2,87.7,86.0,84.2,87.7
+"wrong rule, where true",3,93.3,91.5,95.0,93.3,91.5,95.0
+"wrong rule, where true",5,95.6,93.9,97.2,95.6,93.9,97.2
+"wrong rule, where true",9,97.1,95.4,98.5,97.1,95.4,98.5
+"wrong rule, where true",15,97.7,96.0,99.2,97.7,96.0,99.2
+no rule,1,27.4,25.3,29.6,,,
+no rule,3,26.2,23.6,28.8,,,
+no rule,5,24.8,21.8,27.9,,,
+no rule,9,23.0,19.6,26.6,,,
+no rule,15,21.4,17.4,25.5,,,

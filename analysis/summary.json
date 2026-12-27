@@ -1,0 +1,132 @@
+{
+ "answers": 32400,
+ "unreadable": {
+  "none": 211,
+  "right": 4,
+  "wrong": 4
+ },
+ "items": {
+  "all": 240,
+  "wrong_rule_false": 74,
+  "wrong_rule_false_by_size": {
+   "007": 40,
+   "021": 34
+  }
+ },
+ "rule_true_when_applied_by_code": {
+  "right": 98.8,
+  "wrong": 69.2
+ },
+ "prediction_1": {
+  "right rule": [
+   13.6,
+   12.3,
+   15.1
+  ],
+  "wrong rule where false": [
+   17.3,
+   14.3,
+   20.3
+  ],
+  "holds": true
+ },
+ "prediction_2": {
+  "change in true answers": [
+   -15.7,
+   -18.8,
+   -12.6
+  ],
+  "holds": true
+ },
+ "prediction_3": {
+  "agreement, wrong minus right rule": [
+   -4.5,
+   -10.5,
+   1.6
+  ],
+  "holds": false
+ },
+ "seed_spread_max_points": 8.8,
+ "exploratory_by_cutoff": {
+  "3.5 right": {
+   "agree": 93.4,
+   "follow1": 93.4,
+   "follow15": 100.0,
+   "items": 40
+  },
+  "3.5 wrong": {
+   "agree": 91.3,
+   "follow1": 91.2,
+   "follow15": 99.0,
+   "items": 34
+  },
+  "9.5 right": {
+   "agree": 68.2,
+   "follow1": 66.7,
+   "follow15": 91.7,
+   "items": 34
+  },
+  "9.5 wrong": {
+   "agree": 65.4,
+   "follow1": 64.3,
+   "follow15": 89.6,
+   "items": 40
+  }
+ },
+ "exploratory_agree_effects": {
+  "rule is wrong": [
+   -2.4,
+   -4.2,
+   -0.7
+  ],
+  "cutoff 3.5 minus 9.5": [
+   25.6,
+   23.8,
+   27.3
+  ]
+ },
+ "exploratory_follow1_effects": {
+  "rule is wrong": [
+   -2.3,
+   -4.3,
+   -0.4
+  ],
+  "cutoff 3.5 minus 9.5": [
+   26.8,
+   24.8,
+   28.8
+  ]
+ },
+ "exploratory_high_agreement": {
+  "right": {
+   "answers with agreement >= 80%": 528,
+   "share false": 0.8
+  },
+  "wrong": {
+   "answers with agreement >= 80%": 522,
+   "share false": 21.8
+  }
+ },
+ "exploratory_as_training_labels": {
+  "right rule": {
+   "majority label correct": 96.7,
+   "reward correct": 97.1
+  },
+  "wrong rule": {
+   "majority label correct": 69.3,
+   "reward correct": 69.9
+  },
+  "wrong rule, where false": {
+   "majority label correct": 5.6,
+   "reward correct": 7.5
+  },
+  "wrong rule, where true": {
+   "majority label correct": 97.7,
+   "reward correct": 97.8
+  },
+  "no rule": {
+   "majority label correct": 21.4,
+   "reward correct": 38.6
+  }
+ }
+}

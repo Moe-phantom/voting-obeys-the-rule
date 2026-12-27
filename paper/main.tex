@@ -1,0 +1,129 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[letterpaper,margin=0.8in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\columnsep}{0.28in}
+
+\title{\textbf{Voting Obeys the Rule, Right or Wrong}\\[2pt]
+\large A small controlled test of majority voting under a wrong instruction}
+\author{Mohamed Alwathiq Ali\\ \small Universiti Teknologi Malaysia}
+\date{Draft, 27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Asking a language model the same question many times and keeping the majority answer often raises accuracy. We test what that gain consists of when the prompt contains a rule that may be wrong. Qwen2.5-3B-Instruct classified 240 bearing-vibration windows using one of two rules that differ in a single number. Each rule is right for half of the windows and wrong for the other half. Going from 1 to 15 votes raised rule-following from about 83\% to 97\% whether the rule was right or wrong. On the 74 windows where the wrong rule gives a false answer, true answers fell from 21.3\% to 5.6\%. Overall accuracy under the wrong rule still rose by 3.3 points, so an average would have hidden the damage. We had also predicted that agreement between answers would not react to a wrong rule. That prediction failed its preset test. The model had no useful knowledge of the task without a rule, so these results do not show what voting does when a model knows better.
+\end{abstract}
+
+\section{Introduction}
+
+Self-consistency samples several answers to one question and returns the most common one \cite{wang2022}. Test-Time Reinforcement Learning (TTRL) goes a step further and trains the model on that majority answer, with no ground-truth labels \cite{zuo2025}. Both rely on the majority being right often enough.
+
+Voting is known to fail when a model's most likely answer is wrong. Bahuguna \cite{bahuguna2026} reports that it lowers accuracy on most GPQA Diamond problems for two small models, and Yang et al.\ \cite{yang2026} find that it flips some correct answers to wrong in models of 1B parameters or less. Repeated samples can also agree as strongly on a wrong answer as on a right one \cite{zhang2026}. In a multi-agent setting, voting reinforces an error once most agents have been told to support it \cite{liu2026}.
+
+We look at a simpler case that comes up whenever a prompt carries a procedure, a threshold or a manual: one model, one prompt, and a rule that may be out of date. We ask whether voting then makes the answer more correct or only more obedient. Our search did not turn up a study that samples one model repeatedly under a single in-prompt rule and varies only whether that rule is right. The search was not exhaustive.
+
+The question came from our own earlier paper \cite{ali2026}, which reported a gain from voting on bearing faults. The rules in its prompt used thresholds chosen from the test recordings, so that gain cannot be read as reasoning that carries over to new fault sizes. The experiment below is new and reuses none of its results.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/voting.png}
+\caption{Voting strengthens the rule whether or not the rule is right. (a)~With the right rule, following it and being true rise together. (b)~With the wrong rule, following rises just as much while accuracy levels off near 69\%, the rule's own accuracy. (c)~On the 74 windows where the wrong rule gives a false answer, true answers fall as votes are added. Bands are 95\% bootstrap intervals over windows; three seeds, 15 answers per question and seed.}
+\label{fig:voting}
+\end{figure*}
+
+\section{Method}
+
+\textbf{Task.} Each question gives the RMS and excess kurtosis of one vibration window and asks for the fault: inner race, outer race or ball. The windows come from six recordings in the Case Western Reserve University bearing data \cite{cwru} (12~kHz, drive end, 0~HP), at fault sizes of 0.007 and 0.021~inch. We drew 40 non-overlapping windows of 1024 points per fault and size, 240 in all.
+
+\textbf{Rules.} The prompt says: if RMS is below 0.25, answer ball; otherwise, if kurtosis is below $c$, answer inner race; otherwise, answer outer race. The cutoff $c$ is 3.5 or 9.5, and nothing else changes. The 3.5 rule suits the small faults and the 9.5 rule suits the large ones, so each is the \emph{right rule} for one size and the \emph{wrong rule} for the other. Applied by code, the right rule gives the true fault on 98.8\% of windows and the wrong rule on 69.2\%. A third prompt gives no rule.
+
+We picked both cutoffs by looking at these same windows, because the design needs a rule known to be right. Nothing here is evidence that either rule would work on another bearing.
+
+\textbf{Scoring.} Code can apply the rule exactly, so every answer is scored twice: does it \emph{follow the rule}, and is it \emph{true}? These differ on the 74 windows where the wrong rule gives a false answer.
+
+\textbf{Sampling.} We used Qwen2.5-3B-Instruct \cite{qwen2024} at temperature 0.7, with 15 answers per question and three seeds, which gives 32{,}400 answers. Of these, 219 could not be read (211 of them with no rule) and could not vote. Accuracy after $N$ votes is averaged exactly over all ways of drawing $N$ of the 15 answers, with ties split evenly. We report 95\% bootstrap intervals over windows, after averaging the seeds.
+
+\textbf{Predictions.} Three were written in the notebook before the run: (1)~voting raises rule-following under both rules; (2)~where the wrong rule is false, true answers do not rise by 5 points or more; (3)~on those windows, agreement between answers differs by less than 5 points between the wrong and the right rule. Each is judged on the whole 95\% interval. The model was chosen in a small pilot that looked only at the right-rule prompt.
+
+\section{Results}
+
+\textbf{Voting raised obedience (prediction 1 held).} Under the right rule, answers that follow it rose from 84.1\% at one vote to 97.8\% at 15 votes. Under the wrong rule they rose from 83.1\% to 96.5\% (Fig.~\ref{fig:voting}). On the 74 windows where the wrong rule is false, following it rose by 17.3 points (95\% interval 14.3 to 20.3).
+
+\textbf{Voting moved away from the truth (prediction 2 held).} On those 74 windows, true answers fell from 21.3\% to 5.6\%, a change of $-15.7$ points ($-18.8$ to $-12.6$). A single answer was sometimes true only because the model slipped while applying the rule. Voting removed the slips.
+
+\textbf{The average hid this.} Overall accuracy under the wrong rule \emph{rose} from 66.0\% to 69.3\% (change 3.3 points, 1.2 to 5.3), because voting also removed slips where the wrong rule happens to be true. Someone who tracked only overall accuracy would conclude that voting helped.
+
+\textbf{Agreement (prediction 3 failed).} On the 74 windows, agreement was 4.5 points lower under the wrong rule, with an interval of $-10.5$ to $1.6$. This crosses the 5-point limit, so the prediction fails.
+
+A likely reason is a flaw in our design. On these windows the 9.5 rule was much harder for the model to apply than the 3.5 rule, and the comparison mixed that up with right versus wrong. Table~\ref{tab:cutoff} separates the two. Within a cutoff, a wrong rule lowered agreement by 2.4 points (0.7 to 4.2), while the cutoff itself moved it by 25.6 points (23.8 to 27.3). We did this split after seeing the data, so it needs a fresh test.
+
+\begin{table}[t]
+\centering
+\caption{The 74 windows, split by cutoff (exploratory). Agreement is the share of the 15 answers that match the most common one.}
+\label{tab:cutoff}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Cutoff & Rule is & Windows & \multicolumn{1}{c}{Follows,} & Agree- \\
+ & & & \multicolumn{1}{c}{1 vote} & ment \\
+\midrule
+3.5 & right & 40 & 93.4\% & 93.4\% \\
+3.5 & wrong & 34 & 91.2\% & 91.3\% \\
+9.5 & right & 34 & 66.7\% & 68.2\% \\
+9.5 & wrong & 40 & 64.3\% & 65.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{No rule.} Without a rule, 27.4\% of single answers were true, below the 33.3\% expected from guessing among three faults, and voting lowered this to 21.4\%. The model had no useful knowledge of the task to fall back on.
+
+\section{What this means for TTRL}
+
+We did not run TTRL. Its reward is 1 when an answer matches the majority and 0 otherwise, so we can ask how often that reward would have been correct for the answers we collected. This check was also not planned in advance.
+
+TTRL can tolerate wrong majorities. On AIME 2024 its authors report that the majority label is right about 37\% of the time but the reward is right about 92\% of the time, because wrong answers are scattered and most of them still miss the wrong majority \cite{zuo2025}. That protection needs many possible answers. Here there are three, and a wrong rule pushes most answers onto the same one. On the 74 windows, the majority label was right 5.6\% of the time and the reward 7.5\% of the time (4.5 to 10.8). With the right rule both were about 97\%.
+
+Whether training on such rewards would make the error permanent is untested here. Lin et al.\ \cite{lin2026} report that in TTRL on maths, the damage is irreversible once voting settles on a wrong answer.
+
+Model size alone does not rule out the comparison: TTRL was tested on models from 1.5B to 32B parameters, including LLaMA-3.2-3B-Instruct \cite{zuo2025}. The task, the number of votes (64 there, 15 here) and the absence of training here do limit it.
+
+\section{Limits}
+
+This is one 3B model on one task with one pair of rules. The 240 windows come from only six recordings, so the intervals describe these recordings and say nothing about other bearings. The seeds differed by up to 8.8 points in true answers on the 74-window subset.
+
+The largest gap is that the model could not do the task unaided. A model that knows nothing about a subject cannot notice a bad rule, so part of our result was to be expected. Other work suggests the outcome can go the other way: in a study of sycophancy, a majority-vote reward made models \emph{less} likely to adopt a user's stated belief \cite{mytsyk2026}. How models weigh their own knowledge against the prompt is widely studied \cite{xu2024}. The natural next experiment uses questions the model already answers correctly, adds a wrong rule, and measures whether voting recovers that knowledge or buries it.
+
+\section{Conclusion}
+
+In this test, voting removed the model's slips in applying the rule it was given. That helped when the rule was right and hurt when it was wrong. Before adding votes to a system that follows written procedures, check the procedure, and report accuracy separately on the cases where it could be wrong.
+
+\section*{Data, code and use of AI}
+
+The notebook, all 32{,}400 raw answers and the script that rebuilds every number and the figure are in the accompanying repository. Claude (Anthropic) wrote the notebook and analysis code, ran the analysis and drafted this text. The author ran the experiment and is responsible for the content.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{wang2022} X. Wang, J. Wei, D. Schuurmans, Q. Le, E. Chi, S. Narang, A. Chowdhery, and D. Zhou. Self-consistency improves chain of thought reasoning in language models. \emph{ICLR}, 2023. \href{https://arxiv.org/abs/2203.11171}{arXiv:2203.11171}.
+\bibitem{zuo2025} Y. Zuo, K. Zhang, L. Sheng, S. Qu, G. Cui, et al. TTRL: Test-time reinforcement learning. 2025. \href{https://arxiv.org/abs/2504.16084}{arXiv:2504.16084}.
+\bibitem{bahuguna2026} U. Bahuguna. When self-consistency backfires: Majority vote hurts the majority of hard science problems for small LLMs. 2026. \href{https://arxiv.org/abs/2608.11403}{arXiv:2608.11403}.
+\bibitem{yang2026} W. Yang, L. Li, J. Zhang, and D. Wojtczak. When self-consistency hurts: The hidden cost of majority voting in small language models. 2026. \href{https://arxiv.org/abs/2611.11201}{arXiv:2611.11201}.
+\bibitem{zhang2026} L. Zhang, M. Tang, C. Long, X. Tang, and X. Luo. Decomposing wrong-consensus agreement in LLM self-consistency. 2026. \href{https://arxiv.org/abs/2608.18795}{arXiv:2608.18795}.
+\bibitem{liu2026} J. Liu, S. Du, W. Du, X. Cheng, M. Guo, and V. Conitzer. The consensus trap: Collaborative interleaved generation to defend against a corrupted majority. 2026. \href{https://arxiv.org/abs/2604.17139}{arXiv:2604.17139}.
+\bibitem{ali2026} M. A. Ali and M. Jalal. Test-time compute and semantic safety filtering for industrial fault attribution. IEEE IES Generative AI Hackathon, 2026. \href{https://github.com/Moe-phantom/TTC-and-Semantic-Safety-Filtering-for-Industrial-Fault-Attribution}{Repository}.
+\bibitem{cwru} Case Western Reserve University Bearing Data Center. Seeded fault test data. See also W. A. Smith and R. B. Randall, Rolling element bearing diagnostics using the Case Western Reserve University data: A benchmark study, \emph{Mech. Syst. Signal Process.} 64--65:100--131, 2015. \href{https://doi.org/10.1016/j.ymssp.2015.04.021}{doi:10.1016/j.ymssp.2015.04.021}.
+\bibitem{qwen2024} Qwen Team. Qwen2.5 technical report. 2024. \href{https://arxiv.org/abs/2412.15115}{arXiv:2412.15115}.
+\bibitem{lin2026} H. Lin, Z. Kuai, E. Xue, and L. Wang. Detecting and mitigating the correct-answer extinction window in test-time reinforcement learning with majority voting. 2026. \href{https://arxiv.org/abs/2605.19444}{arXiv:2605.19444}.
+\bibitem{mytsyk2026} S. Mytsyk, Y. Zhang, and V. Krishnamurthy. Mitigating LLM sycophancy with RL-based fine-tuning: Bayesian truth serum approach. 2026. \href{https://arxiv.org/abs/2608.25267}{arXiv:2608.25267}.
+\bibitem{xu2024} R. Xu, Z. Qi, Z. Guo, C. Wang, H. Wang, Y. Zhang, and W. Xu. Knowledge conflicts for LLMs: A survey. 2024. \href{https://arxiv.org/abs/2403.08319}{arXiv:2403.08319}.
+\end{thebibliography}
+
+\end{document}

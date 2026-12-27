@@ -1,0 +1,19 @@
+{
+ "settings": {
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "chains": 15,
+  "temp": 0.7,
+  "max_new": 120
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "batch": 16,
+ "per_class": 40,
+ "torch": "2.11.0+cu130",
+ "transformers": "5.20.2",
+ "device": "cuda",
+ "python": "3.13.16"
+}
