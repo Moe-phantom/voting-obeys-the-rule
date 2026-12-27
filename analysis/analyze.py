@@ -117,6 +117,7 @@ def analyse(D):
     out["prediction_1"]["holds"] = bool(all(v[1] > 0 for v in list(out["prediction_1"].values())))
     p2 = boot(gain(X, "true"))
     out["prediction_2"] = {"change in true answers": p2, "holds": bool(p2[2] < 5)}
+    out["overall_accuracy_change_wrong_rule"] = boot(gain(W, "true"))
     same = R[R["item"].isin(ids)]
     diff = X.groupby("item").agree.mean() - same.groupby("item").agree.mean()
     p3 = boot(diff)
@@ -143,7 +144,8 @@ def analyse(D):
         s: {"answers with agreement >= 80%": int((d.agree >= .8).sum()),
             "share false": round(100 * (1 - d[d.agree >= .8].true15).mean(), 1)} for s, d in (("right", R), ("wrong", W))}
     out["exploratory_as_training_labels"] = {
-        name: {"majority label correct": round(100 * d.true15.mean(), 1), "reward correct": round(100 * d.reward_ok.mean(), 1)}
+        name: {"majority label correct": round(100 * d.true15.mean(), 1), "reward correct": round(100 * d.reward_ok.mean(), 1),
+               "reward correct, 95% interval": boot(d.groupby("item").reward_ok.mean())[1:]}
         for name, d in groups.items()}
     return out, curves
 

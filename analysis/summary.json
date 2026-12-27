@@ -38,6 +38,11 @@
   ],
   "holds": true
  },
+ "overall_accuracy_change_wrong_rule": [
+  3.3,
+  1.2,
+  5.3
+ ],
  "prediction_3": {
   "agreement, wrong minus right rule": [
    -4.5,
@@ -110,23 +115,43 @@
  "exploratory_as_training_labels": {
   "right rule": {
    "majority label correct": 96.7,
-   "reward correct": 97.1
+   "reward correct": 97.1,
+   "reward correct, 95% interval": [
+    95.5,
+    98.4
+   ]
   },
   "wrong rule": {
    "majority label correct": 69.3,
-   "reward correct": 69.9
+   "reward correct": 69.9,
+   "reward correct, 95% interval": [
+    64.5,
+    75.3
+   ]
   },
   "wrong rule, where false": {
    "majority label correct": 5.6,
-   "reward correct": 7.5
+   "reward correct": 7.5,
+   "reward correct, 95% interval": [
+    4.5,
+    10.8
+   ]
   },
   "wrong rule, where true": {
    "majority label correct": 97.7,
-   "reward correct": 97.8
+   "reward correct": 97.8,
+   "reward correct, 95% interval": [
+    96.1,
+    99.2
+   ]
   },
   "no rule": {
    "majority label correct": 21.4,
-   "reward correct": 38.6
+   "reward correct": 38.6,
+   "reward correct, 95% interval": [
+    35.4,
+    41.9
+   ]
   }
  }
 }
