@@ -18,6 +18,8 @@ Voting removed the model's slips in applying the rule. That helped when the rule
 
 The mini paper is in [`paper/main.pdf`](paper/main.pdf).
 
+**Version 2** repeats the test on held-out bearings from four datasets with three models and no tuned cutoffs. The result is less simple: voting strengthens whatever a model already leans towards, which is not always the rule. See [`v2/`](v2/README.md). Everything below describes version 1.
+
 ## Predictions
 
 These were written in the notebook before the run.

@@ -1,0 +1,296 @@
+{
+ "qwen2.5-3b-instruct": {
+  "all datasets": {
+   "no_rule_true": [
+    50.19,
+    45.49,
+    55.03
+   ],
+   "gain_textbook": [
+    18.29,
+    17.21,
+    19.26
+   ],
+   "gain_swapped": [
+    -1.45,
+    -7.67,
+    4.88
+   ],
+   "truth_where_swapped_is_false": [
+    44.24,
+    48.29
+   ],
+   "truth_gain": [
+    4.05,
+    -2.76,
+    10.68
+   ],
+   "agreement_difference": [
+    -7.68,
+    -9.5,
+    -5.81
+   ],
+   "textbook_true_15_votes": 90.97,
+   "code_true": 91.32,
+   "model_minus_code": [
+    -0.35,
+    -1.27,
+    0.58
+   ],
+   "outer_stronger_gap": [
+    -46.48,
+    -48.59,
+    -44.21
+   ],
+   "P1": false,
+   "P2": false,
+   "P3": false,
+   "P4": true,
+   "P5": true
+  },
+  "without JNU": {
+   "no_rule_true": [
+    50.29,
+    45.31,
+    55.19
+   ],
+   "gain_textbook": [
+    18.5,
+    17.59,
+    19.42
+   ],
+   "gain_swapped": [
+    -1.5,
+    -8.05,
+    4.92
+   ],
+   "truth_where_swapped_is_false": [
+    44.7,
+    48.85
+   ],
+   "truth_gain": [
+    4.16,
+    -2.84,
+    11.3
+   ],
+   "agreement_difference": [
+    -7.5,
+    -9.23,
+    -5.73
+   ],
+   "textbook_true_15_votes": 90.69,
+   "code_true": 90.81,
+   "model_minus_code": [
+    -0.12,
+    -0.98,
+    0.74
+   ],
+   "outer_stronger_gap": [
+    -46.88,
+    -48.92,
+    -44.76
+   ],
+   "P1": false,
+   "P2": false,
+   "P3": false,
+   "P4": true,
+   "P5": true
+  }
+ },
+ "phi-4-mini-instruct": {
+  "all datasets": {
+   "no_rule_true": [
+    47.54,
+    41.87,
+    53.32
+   ],
+   "gain_textbook": [
+    12.88,
+    10.01,
+    15.85
+   ],
+   "gain_swapped": [
+    11.83,
+    10.25,
+    13.4
+   ],
+   "truth_where_swapped_is_false": [
+    11.71,
+    1.14
+   ],
+   "truth_gain": [
+    -10.57,
+    -12.25,
+    -8.87
+   ],
+   "agreement_difference": [
+    0.29,
+    -1.31,
+    1.91
+   ],
+   "textbook_true_15_votes": 91.61,
+   "code_true": 91.32,
+   "model_minus_code": [
+    0.29,
+    -0.23,
+    0.98
+   ],
+   "outer_stronger_gap": [
+    3.33,
+    1.37,
+    5.07
+   ],
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": false
+  },
+  "without JNU": {
+   "no_rule_true": [
+    47.39,
+    41.46,
+    53.4
+   ],
+   "gain_textbook": [
+    12.72,
+    9.72,
+    15.76
+   ],
+   "gain_swapped": [
+    11.82,
+    10.24,
+    13.52
+   ],
+   "truth_where_swapped_is_false": [
+    11.78,
+    1.21
+   ],
+   "truth_gain": [
+    -10.56,
+    -12.37,
+    -8.83
+   ],
+   "agreement_difference": [
+    0.11,
+    -1.46,
+    1.67
+   ],
+   "textbook_true_15_votes": 91.12,
+   "code_true": 90.81,
+   "model_minus_code": [
+    0.31,
+    -0.25,
+    1.1
+   ],
+   "outer_stronger_gap": [
+    2.96,
+    0.82,
+    4.68
+   ],
+   "P1": true,
+   "P2": true,
+   "P3": true,
+   "P4": true,
+   "P5": false
+  }
+ },
+ "qwen2.5-7b-instruct": {
+  "all datasets": {
+   "no_rule_true": [
+    65.92,
+    55.71,
+    75.86
+   ],
+   "gain_textbook": [
+    3.6,
+    1.6,
+    5.59
+   ],
+   "gain_swapped": [
+    16.99,
+    14.58,
+    19.19
+   ],
+   "truth_where_swapped_is_false": [
+    30.47,
+    13.18
+   ],
+   "truth_gain": [
+    -17.29,
+    -19.58,
+    -14.76
+   ],
+   "agreement_difference": [
+    -11.13,
+    -14.43,
+    -7.94
+   ],
+   "textbook_true_15_votes": 73.03,
+   "code_true": 91.32,
+   "model_minus_code": [
+    -18.29,
+    -27.89,
+    -8.45
+   ],
+   "outer_stronger_gap": [
+    -19.36,
+    -23.2,
+    -15.38
+   ],
+   "P1": true,
+   "P2": true,
+   "P3": false,
+   "P4": true,
+   "P5": true
+  },
+  "without JNU": {
+   "no_rule_true": [
+    66.24,
+    55.87,
+    76.54
+   ],
+   "gain_textbook": [
+    3.76,
+    1.73,
+    5.85
+   ],
+   "gain_swapped": [
+    16.7,
+    14.26,
+    18.97
+   ],
+   "truth_where_swapped_is_false": [
+    30.62,
+    13.63
+   ],
+   "truth_gain": [
+    -16.99,
+    -19.4,
+    -14.29
+   ],
+   "agreement_difference": [
+    -11.08,
+    -14.64,
+    -7.72
+   ],
+   "textbook_true_15_votes": 72.92,
+   "code_true": 90.81,
+   "model_minus_code": [
+    -17.89,
+    -27.82,
+    -7.84
+   ],
+   "outer_stronger_gap": [
+    -19.45,
+    -23.62,
+    -15.18
+   ],
+   "P1": true,
+   "P2": true,
+   "P3": false,
+   "P4": true,
+   "P5": true
+  }
+ }
+}

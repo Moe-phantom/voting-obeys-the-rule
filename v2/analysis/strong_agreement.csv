@@ -1,0 +1,10 @@
+model,cond,share_of_runs,answer_is_true
+phi-4-mini-instruct,no rule,4.4,36.8
+phi-4-mini-instruct,swapped,55.8,9.8
+phi-4-mini-instruct,textbook,55.3,89.5
+qwen2.5-3b-instruct,no rule,1.4,83.3
+qwen2.5-3b-instruct,swapped,14.4,27.4
+qwen2.5-3b-instruct,textbook,30.7,90.9
+qwen2.5-7b-instruct,no rule,68.2,67.9
+qwen2.5-7b-instruct,swapped,8.6,5.4
+qwen2.5-7b-instruct,textbook,39.2,93.8

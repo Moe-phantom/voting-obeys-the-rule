@@ -1,0 +1,23 @@
+{
+ "settings": {
+  "model": "microsoft/Phi-4-mini-instruct",
+  "chains": 15,
+  "temps": [
+   0.7,
+   1.0,
+   1.2,
+   1.4
+  ],
+  "target": 0.85,
+  "max_new": 200
+ },
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "torch": "2.11.0+cu130",
+ "transformers": "5.20.2",
+ "device": "cuda",
+ "python": "3.13.16"
+}
